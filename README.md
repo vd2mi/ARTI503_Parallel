@@ -25,7 +25,7 @@ Run: `py run_a2.py --name YourName` (needs g++ with OpenMP; on Windows it instal
 - `ARTI503_Stage3/dedup.py`, `sysinfo.py` - Stage 1 sequential pipeline and system info (unchanged), used as the baseline
 - `ARTI503_Stage3/run_s3.py` - benchmark runner: sequential baseline at 10k/50k/100k docs, strong scaling at 1, 2, 4, 8 ... up to all logical cores, weak scaling at 6,250 docs per worker. Every parallel run is checked against the sequential checksums and clusters.
 - `ARTI503_Stage3/prepare_data.py` - rebuilds the Stage 1 data set (same SHA-256) if the data folder is missing
-- `ARTI503_Stage3/results/` - results (AMD Ryzen 9 9950X, 16C/32T: best speed-up 7.67x at 16 workers on 100k docs)
+- `ARTI503_Stage3/results/` - results on two architectures: AMD Ryzen 9 9950X (16C/32T, best 7.67x at 16 workers) and Intel Core i5-14400F (6P+4E, 16T, best 6.38x at 16 workers), 100k docs
 
 Run on Windows: double-click `ARTI503_Stage3/run_windows.bat`. Mac/Linux: `python3 run_s3.py --name YourName`. Send `results/RESULTS_S3_YourName.json` to Khalid.
 
